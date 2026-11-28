@@ -1,4 +1,5 @@
 using HealthConnect.Api.Models;
+using HealthConnect.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HealthConnect.Api.Controllers;
@@ -7,35 +8,23 @@ namespace HealthConnect.Api.Controllers;
 [Route("api/[controller]")]
 public class PatientsController : ControllerBase
 {
-    private static readonly List<Patient> Patients = new List<Patient>
+    private readonly IPatientService _patientService;
+
+    public PatientsController(IPatientService patientService)
     {
-        new Patient
-        {
-            Id = 1, FirstName = "Kari", LastName = "Nordmann", DateOfBirth = new DateOnly(1985, 3, 12),
-            Gender = "female"
-        },
-        new Patient
-        {
-            Id = 2, FirstName = "Ola", LastName = "Nordmann", DateOfBirth = new DateOnly(1952, 7, 30), Gender = "male"
-        },
-        new Patient
-        {
-            Id = 3, FirstName = "Sigrid", LastName = "Hansen", DateOfBirth = new DateOnly(2001, 11, 5),
-            Gender = "female"
-        }
-    };
+        _patientService = patientService;
+    }
     
     [HttpGet]
     public ActionResult<List<Patient>> GetAll()
     {
-        return Ok(Patients);
+        return Ok(_patientService.GetAll());
     }
 
     [HttpGet("{id:int}")]
     public ActionResult<Patient> GetById(int id)
     {
-        var patient = Patients.FirstOrDefault(p => p.Id  == id);
-        
+        var patient = _patientService.GetById(id);
         if (patient is null)
             return NotFound();
         return Ok(patient); 
