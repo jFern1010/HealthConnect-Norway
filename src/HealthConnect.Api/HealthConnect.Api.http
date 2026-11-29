@@ -11,3 +11,39 @@ Accept: application/json
 ### Patient doesn't exist
 GET {{HealthConnectNorway}}/api/patients/99
 Accept: application/json
+
+### Register a new patient
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+    "firstName": "Ingrid",
+    "lastName": "Larsen",
+    "dateOfBirth": "1978-06-21",
+    "gender": "female"    
+}
+
+### Get the new patient
+GET {{HealthConnectNorway}}/api/patients/4
+Accept: application/json
+
+### Missing last name(should fail)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+    "firstName": "Per",
+    "dateOfBirth": "1990-01-01",
+    "gender": "male"    
+}
+
+### Empty last name(what happens?)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+    "firstName": "Per",
+    "lastName": "",
+    "dateOfBirth": "1990-01-01",
+    "gender": "male"    
+}

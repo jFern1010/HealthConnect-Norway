@@ -29,4 +29,11 @@ public class PatientsController : ControllerBase
             return NotFound();
         return Ok(patient); 
     }
+
+    [HttpPost]
+    public ActionResult<Patient> Create(Patient patient)
+    {
+        var created = _patientService.Add(patient);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, patient);
+    }
 }
