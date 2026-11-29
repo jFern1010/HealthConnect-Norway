@@ -27,5 +27,10 @@ public class InMemoryPatientService : IPatientService
     public Patient? GetById(int id) => _patients.FirstOrDefault(p => p.Id == id);
 
 
-
+    public Patient Add(Patient patient)
+    {
+        patient.Id = _patients.Count == 0 ? 1 : _patients.Max(p => p.Id) + 1;
+        _patients.Add(patient);
+        return patient;
+    }
 }

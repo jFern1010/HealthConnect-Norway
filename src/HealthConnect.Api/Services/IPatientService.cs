@@ -6,4 +6,6 @@ public interface IPatientService
 {
     List<Patient> GetAll();
     Patient? GetById(int id);
+
+    Patient Add(Patient patient);
 }
