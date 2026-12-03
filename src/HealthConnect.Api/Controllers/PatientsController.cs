@@ -1,3 +1,4 @@
+using HealthConnect.Api.DTOs;
 using HealthConnect.Api.Models;
 using HealthConnect.Api.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -16,24 +17,27 @@ public class PatientsController : ControllerBase
     }
     
     [HttpGet]
-    public ActionResult<List<Patient>> GetAll()
+    public ActionResult<IEnumerable<PatientResponse>> GetAll()
     {
-        return Ok(_patientService.GetAll());
+        var patients = _patientService.GetAll().Select(PatientResponse.FromPatient);
+        return Ok(patients);
     }
 
     [HttpGet("{id:int}")]
-    public ActionResult<Patient> GetById(int id)
+    public ActionResult<PatientResponse> GetById(int id)
     {
         var patient = _patientService.GetById(id);
         if (patient is null)
             return NotFound();
-        return Ok(patient); 
+        return Ok(PatientResponse.FromPatient(patient)); 
     }
 
     [HttpPost]
-    public ActionResult<Patient> Create(Patient patient)
+    public ActionResult<PatientResponse> Create(CreatePatientRequest request)
     {
+        var patient = request.ToPatient();
         var created = _patientService.Add(patient);
-        return CreatedAtAction(nameof(GetById), new { id = created.Id }, patient);
+        var response = PatientResponse.FromPatient(created);
+        return CreatedAtAction(nameof(GetById), new { id = response.Id }, response);
     }
 }

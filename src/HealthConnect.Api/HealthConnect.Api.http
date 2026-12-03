@@ -47,3 +47,15 @@ Content-Type: application/json
     "dateOfBirth": "1990-01-01",
     "gender": "male"    
 }
+
+### POST tries to set its own id (should be ignored)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+  "id": 999,
+  "firstName": "Kai",
+  "lastName": "Nordmann",
+  "gender": "female",
+  "datOfBirth": "1985-04-12"
+}
