@@ -59,3 +59,67 @@ Content-Type: application/json
   "gender": "female",
   "datOfBirth": "1985-04-12"
 }
+
+### Empty last name (expect 400)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+  "firstName":  "Ola",
+  "lastName" : "",
+  "gender":  "male",
+  "dateOfBirth": "1980-01-01"}
+
+### Whitespace first name (expect 400)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+"firstName":  "   ",
+"lastName" : "Nordmann",
+"gender":  "male",
+"dateOfBirth": "1980-01-01"
+}
+
+### Invalid gender code (expect 400)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+  "firstName":  "Ola",
+  "lastName" : "Nordmann",
+  "gender":  "Male",
+  "dateOfBirth": "1980-01-01"
+}
+
+### Future date of birth (expect 400)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+  "firstName":  "Ola",
+  "lastName" : "Nordmann",
+  "gender":  "male",
+  "dateOfBirth": "2030-01-01"
+}
+
+### Missing date of birth (expect 400)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+  "firstName":  "Ola",
+  "lastName" : "Nordmann",
+  "gender":  "male"
+}
+
+### Valid patient (expect 201)
+POST {{HealthConnectNorway}}/api/patients
+Content-Type: application/json
+
+{
+  "firstName":  "Ola",
+  "lastName" : "Nordmann",
+  "gender":  "male",
+  "dateOfBirth": "1980-01-01"
+}
